@@ -3,12 +3,12 @@ import joblib
 import librosa
 import numpy as np
 from flask import Flask, render_template, request, jsonify
-from moviepy import AudioFileClip
+from moviepy.editor import AudioFileClip
 from sklearn.ensemble import RandomForestClassifier
 from werkzeug.utils import secure_filename
 
 app = Flask(__name__)
-MODEL_PATH = "model_knalpot.pkl"
+MODEL_PATH = "model_knalpot.py"
 
 # ==========================================
 # BAGIAN 1: FUNGSI EKSTRAKSI & MODEL ML
@@ -114,7 +114,7 @@ def predict():
 
     # Cek ambang batas keheningan (Hanya berlaku jika dari rekaman mic realtime)
     mode_input = request.form.get('mode', 'mic')
-    if mode_input == 'mic' and volume < 0.015:
+    if mode_input == 'mic' and volume < 0.095:
         return jsonify({
             "hasil": "SEPI",
             "confidence": 100.0,
@@ -136,4 +136,4 @@ def predict():
     })
 
 if __name__ == '__main__':
-    app.run(debug=True, host='0.0.0.0', port=5000)
+   app.run(debug=True, host='0.0.0.0', port=5001, use_reloader=False)
